@@ -1,0 +1,13 @@
+{
+  "name": "@deepseek-ai/dsh-tool-reminder",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "定时提醒工具 — setTimeout 实现的轻量提醒",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": {
+    "@deepseek-ai/cordis": "workspace:*",
+    "@deepseek-ai/dsh-tools": "workspace:*",
+    "@deepseek-ai/schemastery": "workspace:*"
+  }
+}

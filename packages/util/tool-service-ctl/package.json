@@ -1,0 +1,13 @@
+{
+  "name": "@deepseek-ai/dsh-tool-service-ctl",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "本地服务管理工具 — 通过 lmgr CLI 启停重启/查看日志",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": {
+    "@deepseek-ai/cordis": "workspace:*",
+    "@deepseek-ai/dsh-tools": "workspace:*",
+    "@deepseek-ai/schemastery": "workspace:*"
+  }
+}

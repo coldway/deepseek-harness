@@ -1,0 +1,13 @@
+{
+  "name": "@deepseek-ai/dsh-tool-utils",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "快捷工具集 — 时间戳转换/JSON格式化/Base64编解码/Hash计算/当前时间",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": {
+    "@deepseek-ai/cordis": "workspace:*",
+    "@deepseek-ai/dsh-tools": "workspace:*",
+    "@deepseek-ai/schemastery": "workspace:*"
+  }
+}

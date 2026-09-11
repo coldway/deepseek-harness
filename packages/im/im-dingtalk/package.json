@@ -1,0 +1,17 @@
+{
+  "name": "@deepseek-ai/dsh-im-dingtalk",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "钉钉机器人集成 — Stream 模式接收消息 + 回复",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": {
+    "@deepseek-ai/cordis": "workspace:*",
+    "@deepseek-ai/dsh-agent": "workspace:*",
+    "@deepseek-ai/dsh-agent-default-model": "workspace:*",
+    "@deepseek-ai/dsh-llm": "workspace:*",
+    "@deepseek-ai/dsh-session": "workspace:*",
+    "@deepseek-ai/schemastery": "workspace:*",
+    "dingtalk-stream": "2.1.6-beta.1"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@deepseek-ai/dsh-im-feishu",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "飞书机器人集成 — WebSocket 长连接接收消息 + 流式卡片回复",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": {
+    "@deepseek-ai/cordis": "workspace:*",
+    "@deepseek-ai/schemastery": "workspace:*"
+  }
+}

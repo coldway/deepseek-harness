@@ -1,0 +1,13 @@
+{
+  "name": "@deepseek-ai/dsh-llm-openai-api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "LLM adapter for any OpenAI-compatible API (model-proxy, vLLM, Ollama, LiteLLM, etc.)",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": {
+    "@deepseek-ai/cordis": "workspace:*",
+    "@deepseek-ai/dsh-llm": "workspace:*",
+    "@deepseek-ai/schemastery": "workspace:*"
+  }
+}
