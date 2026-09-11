@@ -17,12 +17,14 @@
 | `@deepseek-ai/dsh-im-dingtalk` | `packages/im/im-dingtalk` | `ops:im-dingtalk` | 钉钉机器人 Stream 集成 | `dingtalk-stream` |
 | `@deepseek-ai/dsh-im-feishu` | `packages/im/im-feishu` | `ops:im-feishu` | 飞书 WebSocket 集成 | 无 |
 | `@deepseek-ai/dsh-im-notify` | `packages/im/im-notify` | `ops:im-notify` | 通知推送 HTTP API | 无 |
+| `@deepseek-ai/dsh-client-ui-conversation-chat` | `packages/client/ui-conversation-chat` | `ops:ui-conversation-chat` | 纯 Chat 对话 UI（fork） | 无 |
 
 ## 零侵入设计
 
-- 全部 8 个插件均为独立 cordis 插件，通过 `inject` 声明依赖
-- 不修改任何现有包（`dsh-llm`、`dsh-tools`、`dsh-agent` 等）的代码
-- 唯一涉及的现有文件修改：`tsconfig.host.json` 添加 project references（仅影响构建）
+- 全部 9 个插件均为独立包，不修改任何现有包（`dsh-llm`、`dsh-tools`、`dsh-agent` 等）的代码
+- 8 个后端插件为独立 cordis 插件，通过 `inject` 声明依赖
+- 1 个前端 fork（`ui-conversation-chat`）复制自原版 `ui-conversation`，独立存在，通过 `cordis.patch.yml` 替换原版
+- 唯一涉及的现有文件修改：`tsconfig.client.json` + `tsconfig.base.json` 添加 project references 和 paths（仅影响构建）
 - 所有插件均通过 `cordis.patch.yml` 启用，不改变默认 bundle 行为
 
 ## 各插件详情
@@ -160,12 +162,51 @@
     adminUserId: 'default-dingtalk-user-id'
 ```
 
+### 9. ui-conversation-chat（fork 型插件）
+
+**功能**: 从 `@deepseek-ai/dsh-client-ui-conversation` fork，提供纯 Chat 模式的对话 UI。
+
+**与原版差异**:
+
+| 类别 | 变更 |
+|---|---|
+| 删除 slot | `conversation.hero.brand.mark`（品牌标记） |
+| 删除 slot | `conversation.session.header.lineage`（会话血缘） |
+| 删除 slot | `conversation.input.attachments`（附件上传入口） |
+| 删除 slot | `conversation.message.images`（消息图片渲染） |
+| 简化文件打开 | 移除 FileOpenErrorDialog，改为静默吞错 |
+| 新增行为 | 强制 sidebar flat 视图（隐藏 workspace 分组头） |
+| 新增行为 | 自动连接第一个可用工作区 |
+
+**启用方式**: 通过 `cordis.patch.yml` 覆盖原版 `ui-conversation` 行：
+
+```yaml
+# 禁用原版对话组件
+- id: ui-conversation
+  disabled: true
+
+# 启用纯 Chat 版本
+- insert:
+    - id: ui-conversation-chat
+      name: '@deepseek-ai/dsh-client-ui-conversation-chat'
+```
+
+**注意**: 这是唯一一个 fork 型插件（88 文件），原版 `ui-conversation` 升级时需手动同步差异。
+
 ## 启用示例（完整 patch 片段）
 
 ```yaml
-# cordis.patch.yml — 在 bundle/web-app 或 bundle/headless 的 patch 中追加
+# cordis.patch.yml — 在 bundle/web-app 的 patch 中追加
+
+# 如果需要纯 Chat 模式，禁用原版对话 UI
+- id: ui-conversation
+  disabled: true
 
 - insert:
+    # 纯 Chat 对话 UI（替换原版 ui-conversation）
+    - id: ui-conversation-chat
+      name: '@deepseek-ai/dsh-client-ui-conversation-chat'
+
     # LLM: 对接本地 model-proxy
     - id: llm-openai-api
       name: '@deepseek-ai/dsh-llm-openai-api'
@@ -200,4 +241,5 @@
 
 | 日期 | 操作 | 提交 |
 |---|---|---|
-| 2026-09-12 | 首次迁移 8 个插件 | `a2c6c5ee` |
+| 2026-09-12 | 首次迁移 8 个后端插件 | `a2c6c5ee` |
+| 2026-09-12 | 迁移 ui-conversation-chat 前端 fork | — |
