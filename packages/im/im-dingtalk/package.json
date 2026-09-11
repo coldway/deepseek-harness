@@ -4,7 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "description": "钉钉机器人集成 — Stream 模式接收消息 + 回复",
-  "exports": { ".": "./src/index.ts" },
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "dependencies": {
     "@deepseek-ai/cordis": "workspace:*",
     "@deepseek-ai/dsh-agent": "workspace:*",
@@ -13,5 +15,12 @@
     "@deepseek-ai/dsh-session": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:*",
     "dingtalk-stream": "2.1.6-beta.1"
+  },
+  "dsh": {
+    "extension": {
+      "origin": "ops-agent-dsh",
+      "type": "new",
+      "description": "钉钉 IM 集成"
+    }
   }
 }

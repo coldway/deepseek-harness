@@ -36,5 +36,12 @@
   "devDependencies": {
     "@deepseek-ai/dsh-system-prompt": "workspace:^",
     "@deepseek-ai/cordis": "workspace:^"
+  },
+  "dsh": {
+    "extension": {
+      "origin": "ops-agent-dsh",
+      "type": "new",
+      "description": "MCP Server 自动注入 instructions"
+    }
   }
 }

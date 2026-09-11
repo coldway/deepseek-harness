@@ -4,9 +4,18 @@
   "version": "0.1.0",
   "type": "module",
   "description": "通知推送 HTTP API — 供本地服务调用 IM 发送通知",
-  "exports": { ".": "./src/index.ts" },
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "dependencies": {
     "@deepseek-ai/cordis": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:*"
+  },
+  "dsh": {
+    "extension": {
+      "origin": "ops-agent-dsh",
+      "type": "new",
+      "description": "IM 通知框架"
+    }
   }
 }

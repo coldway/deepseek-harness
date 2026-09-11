@@ -22,8 +22,13 @@
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
-  "dsh": {
-    "client": {
+    "dsh": {
+        "extension": {
+            "origin": "ops-agent-dsh",
+            "type": "fork",
+            "upstream": "@deepseek-ai/dsh-client-ui-conversation"
+        },
+        "client": {
       "inject": [
         "@deepseek-ai/dsh-client-connection",
         "@deepseek-ai/dsh-client-locale",
